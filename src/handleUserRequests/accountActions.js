@@ -1,10 +1,10 @@
 const { Router } = require("express");
-const { updateUserInfo } = require("../handleDB/queries");
+const { updateUserInfo } = require("../handleDB/userQueries");
 const { getToken } = require("./tokenGen");
 
-const updateRouter = Router();
+const accountActionsRouter = Router();
 
-updateRouter.put("/:id", async (req, res, next) => {
+accountActionsRouter.put("/:id", async (req, res, next) => {
   try {
     const { id } = req.params;
     const userData = req.body;
@@ -16,4 +16,4 @@ updateRouter.put("/:id", async (req, res, next) => {
   }
 });
 
-module.exports = { updateRouter };
+module.exports = { accountActionsRouter };

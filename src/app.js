@@ -1,10 +1,11 @@
 const compression = require("compression");
 const express = require("express");
-const { authRouter } = require("./handleUserRequests/auth");
+const { authRouter } = require("./handleUserRequests/userAuth");
 const { handleUnknownError } = require("./handleUserRequests/middleware");
 const app = express();
 const cors = require("cors");
-const { updateRouter } = require("./handleUserRequests/update");
+const { accountActionsRouter } = require("./handleUserRequests/accountActions");
+const { todosRouter } = require("./handleUserRequests/handleTodos");
 
 app.use(express.json());
 app.use(compression());
@@ -23,7 +24,9 @@ app.get("/", (req, res, next) => {
   }
 });
 
-app.use(authRouter, updateRouter);
+app.use("/auth", authRouter);
+app.use("/user", accountActionsRouter);
+app.use("/todos", todosRouter);
 app.use(handleUnknownError);
 
 module.exports = { app };

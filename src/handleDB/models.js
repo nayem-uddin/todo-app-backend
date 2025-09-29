@@ -1,4 +1,4 @@
-const { DataTypes } = require("sequelize");
+const { DataTypes, DATE } = require("sequelize");
 const { connectionPool } = require("./connectDB");
 
 const User = connectionPool.define(
@@ -23,4 +23,36 @@ const User = connectionPool.define(
   }
 );
 
-module.exports = { User };
+const Todo = connectionPool.define(
+  "Todo",
+  {
+    title: {
+      type: DataTypes.STRING,
+      allowNull: false,
+    },
+    description: {
+      type: DataTypes.STRING,
+    },
+    priority: {
+      type: DataTypes.ENUM,
+      values: ["Important", "Usual", "Optional"],
+      allowNull: false,
+    },
+    remarks: {
+      type: DataTypes.STRING,
+    },
+    status: {
+      type: DataTypes.ENUM,
+      values: ["To-do", "Ongoing", "Done"],
+      allowNull: false,
+    },
+  },
+  {
+    timestamps: false,
+  }
+);
+
+User.hasMany(Todo);
+Todo.hasOne(User);
+
+module.exports = { User, Todo };

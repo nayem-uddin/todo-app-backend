@@ -1,6 +1,6 @@
 const { Router } = require("express");
 const { checkPassword } = require("./handlePassEncrypt");
-const { insertNewUser, findUserByEmail } = require("../handleDB/queries");
+const { insertNewUser, findUserByEmail } = require("../handleDB/userQueries");
 const { UniqueConstraintError } = require("sequelize");
 const { getToken } = require("./tokenGen");
 

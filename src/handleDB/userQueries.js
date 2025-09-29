@@ -1,4 +1,3 @@
-const { Model } = require("sequelize");
 const {
   getEncryptedPassword,
 } = require("../handleUserRequests/handlePassEncrypt");
