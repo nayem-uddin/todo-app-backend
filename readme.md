@@ -1,6 +1,6 @@
-# User authentication backend server
+# Task manager backend server
 
-This is the 2nd task of level 3 as an intern at Codveda Technologies
+This is the 1st task of level 3 as an intern at Codveda Technologies
 
 ## Tech stack
 
